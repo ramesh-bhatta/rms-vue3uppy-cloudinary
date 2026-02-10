@@ -19,8 +19,9 @@ const onUploadSuccess = (result) => {
 
 <template>
   <UppyCloudinaryUploader :btnTriggerClass="'upload-btn1'" :cloudName="uploaderConfig.cloudName"
-    :preset="uploaderConfig.preset" :tags="uploaderConfig.tags" :maxFileSize="uploaderConfig.maxFileSize"
-    :maxNumberOfFiles="uploaderConfig.maxNumberOfFiles" :allowedFileTypes="uploaderConfig.allowedFileTypes"
+    :preset="uploaderConfig.preset" :tags="uploaderConfig.tags" :maxFileSizeImg="uploaderConfig.maxFileSizeImg"
+    :maxFileSizeVideo="uploaderConfig.maxFileSizeVideo" :maxNumberOfFiles="uploaderConfig.maxNumberOfFiles"
+    :allowedFileTypes="uploaderConfig.allowedFileTypes"
     :closeModalOnClickOutside="uploaderConfig.closeModalOnClickOutside"
     :closeAfterFinish="uploaderConfig.closeAfterFinish" :autoProceed="uploaderConfig.autoProceed"
     :proudlyDisplayPoweredByUppy="uploaderConfig.showPoweredBy" :buttonText="'Upload Adgroup Files'"

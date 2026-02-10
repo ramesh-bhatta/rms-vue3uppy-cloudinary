@@ -17,7 +17,8 @@ const props = defineProps({
   btnTriggerClass: { type: String, default: "uppy-trigger" }, // Button Trigger Class
   buttonText: { type: String, default: "Upload Files" }, // Button Text
   buttonClass: { type: String, default: "btn" }, // Custom Button Class
-  maxFileSize: { type: Number, default: 100 * 1024 * 1024 }, // Max File Size (100MB default)
+  maxFileSizeImg: { type: Number, default: 4 * 1024 * 1024 }, // Max File Size (4MB default)
+  maxFileSizeVideo: { type: Number, default: 50 * 1024 * 1024 }, // Max File Size (50MB default)
   maxNumberOfFiles: { type: Number, default: 20 }, // Max number of files
   minNumberOfFiles: { type: Number, default: 1 }, // Min number of files
   allowedFileTypes: { type: Array, default: () => ["image/png", "image/jpeg", "video/*"] }, // Allowed File Types
@@ -46,8 +47,25 @@ onMounted(() => {
       upload_preset: props.preset,
       tags: props.tags
     },
+    onBeforeFileAdded: (currentFile, files) => {
+      // Define your separate limits (e.g., Image 5MB, Video 50MB)
+      const IMAGE_SIZE_LIMIT = props.maxFileSizeImg;
+      const VIDEO_SIZE_LIMIT = props.maxFileSizeVideo;
+
+      if (currentFile.type.startsWith('image/') && currentFile.size > IMAGE_SIZE_LIMIT) {
+        uppy.info(`Image "${currentFile.name}" is too large (max ${IMAGE_SIZE_LIMIT / (1024 * 1024)}MB)`, 'error', 5000);
+        return false; // Reject the file
+      }
+
+      if (currentFile.type.startsWith('video/') && currentFile.size > VIDEO_SIZE_LIMIT) {
+        uppy.info(`Video "${currentFile.name}" is too large (max ${VIDEO_SIZE_LIMIT / (1024 * 1024)}MB)`, 'error', 5000);
+        return false; // Reject the file
+      }
+
+      return true; // Accept the file
+    },
     restrictions: {
-      maxFileSize: props.maxFileSize,
+      maxFileSize: props.maxFileSizeVideo, // Set to max video size for overall(global) file size restriction
       maxNumberOfFiles: props.maxNumberOfFiles,
       minNumberOfFiles: props.minNumberOfFiles,
       allowedFileTypes: props.allowedFileTypes,

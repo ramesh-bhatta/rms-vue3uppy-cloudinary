@@ -71,7 +71,8 @@ Below is the list of available props for the Vue 3 Uppy Cloudinary Uploader comp
 | `btnTriggerClass`             | ❌           | `'uppy-trigger'`                            | CSS class for the upload button trigger.                |
 | `buttonText`                  | ❌           | `'Upload Files'`                            | Text displayed on the upload button.                    |
 | `buttonClass`                 | ❌           | `'btn'`                                     | CSS class for styling the upload button.                |
-| `maxFileSize`                 | ❌           | `100 * 1024 * 1024` (100MB)                 | Maximum allowed file size.                              |
+| `maxFileSizeImg`              | ❌           | `4 * 1024 * 1024` (4MB)                     | Maximum allowed file size.                              |
+| `maxFileSizeVideo`            | ❌           | `50 * 1024 * 1024` (50MB)                   | Maximum allowed file size.                              |
 | `maxNumberOfFiles`            | ❌           | `20`                                        | Maximum number of files allowed for upload.             |
 | `minNumberOfFiles`            | ❌           | `1`                                         | Minimum number of files required.                       |
 | `allowedFileTypes`            | ❌           | `['image/png', 'image/jpeg'],['video/*']`   | Allowed file types.                                     |
